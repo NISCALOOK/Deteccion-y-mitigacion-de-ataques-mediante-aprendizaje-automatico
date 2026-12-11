@@ -3,8 +3,7 @@
 Versión del proyecto *"Detección y Mitigación Automatizada de Ataques
 ARP, ICMP y TCP mediante Aprendizaje Automático"*. Conserva **toda la esencia** del
 documento IEEE (las 18 características, la metodología CRISP-DM, los 3 modelos y la
-mitigación con nftables), pero corre **completo en un solo equipo**, sin montar el
-laboratorio de 3 máquinas virtuales.
+mitigación con nftables), pero corre **completo en un solo equipo**.
 
 ## La idea en una frase
 
