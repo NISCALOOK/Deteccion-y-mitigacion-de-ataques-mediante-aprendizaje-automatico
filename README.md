@@ -1,21 +1,9 @@
 # IDS/IPS con Machine Learning
+Este proyecto implementa un sistema de detección y mitigación automatizada en tiempo real de ataques a protocolos de red fundamentales: ARP Spoofing (capa 2), ICMP Flood (capa 3) y TCP SYN Flood (capa 4). Estos protocolos carecen de autenticación nativa, lo que los hace vulnerables a la suplantación de identidad y al agotamiento de recursos; cuando son explotados, un cliente legítimo sufre caídas severas de servicio (alta latencia, pérdida de paquetes y, en el peor caso, interrupción total).
 
-Versión del proyecto *"Detección y Mitigación Automatizada de Ataques
-ARP, ICMP y TCP mediante Aprendizaje Automático"*. Conserva **toda la esencia** del
-documento IEEE (las 18 características, la metodología CRISP-DM, los 3 modelos y la
-mitigación con nftables), pero corre **completo en un solo equipo**.
+La propuesta combina generación de tráfico con Scapy, la extracción de un vector de 18 características estadísticas, temporales y de entropía sobre ventanas de observación, y el entrenamiento de clasificadores supervisados (Random Forest, XGBoost y Perceptrón Multicapa) bajo la metodología CRISP-DM. El modelo seleccionado clasifica cada ventana de tráfico y, cuando la probabilidad de ataque supera un umbral calibrado, pone al atacante en cuarentena de forma dinámica mediante nftables —por dirección IP o por MAC según el vector—, con expiración automática para evitar bloqueos permanentes ante falsos positivos.
 
-## La idea en una frase
-
-En lugar de inyectar ataques por una red real entre 3 VMs (lo complicado), el
-programa **sintetiza el tráfico de cada ataque paquete por paquete** y lo pasa por
-el mismo pipeline de detección. Así aprendes y demuestras exactamente lo mismo,
-pero sin configurar redes.
-
-> **Nota de honestidad para la defensa:** como el tráfico es sintético (generado
-> por software, no capturado de una red real), los números exactos salen de esa
-> simulación. Lo que se reproduce fielmente del artículo es la **metodología**: las
-> features, CRISP-DM, la comparación de modelos y la lógica de mitigación.
+El sistema está pensado para ejecutarse en un entorno de laboratorio aislado con fines educativos y de investigación defensiva. Todo el flujo —generación de datos, entrenamiento, evaluación y detección en vivo— se ejecuta con un solo comando, y reporta las métricas clave de clasificación (F1-Score, tasa de falsos positivos, latencia de inferencia) y de recuperación de la calidad de servicio.
 
 ---
 
