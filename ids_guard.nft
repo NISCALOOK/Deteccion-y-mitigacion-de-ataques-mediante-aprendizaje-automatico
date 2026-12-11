@@ -1,0 +1,29 @@
+#!/usr/sbin/nft -f
+#
+# ids_guard.nft — Reglas de cuarentena dinámica (Listado 2 del artículo).
+# Opcional: solo se necesita si corres  detectar.py --apply  en Linux con sudo.
+#
+# Cargar:  sudo nft -f ids_guard.nft
+# Ver:     sudo nft list set inet ids_guard blacklist_ipv4
+
+flush ruleset
+
+table inet ids_guard {
+    # Lista negra por IP (p. ej. ICMP Flood con IP de origen real)
+    set blacklist_ipv4 {
+        type ipv4_addr
+        flags dynamic, timeout
+        timeout 60s
+    }
+    # Lista negra por MAC (ARP Spoofing y SYN Flood con IP falsificada, Sección V-C)
+    set blacklist_mac {
+        type ether_addr
+        flags dynamic, timeout
+        timeout 60s
+    }
+    chain input {
+        type filter hook input priority 0; policy accept;
+        ip saddr @blacklist_ipv4 counter drop
+        ether saddr @blacklist_mac counter drop
+    }
+}
